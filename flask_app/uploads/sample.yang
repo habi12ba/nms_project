@@ -1,0 +1,19 @@
+module example {
+  namespace "http://example.com/ns/example";
+  prefix ex;
+
+  container system {
+    leaf hostname {
+      type string;
+    }
+    list interface {
+      key "name";
+      leaf name {
+        type string;
+      }
+      leaf enabled {
+        type boolean;
+      }
+    }
+  }
+}

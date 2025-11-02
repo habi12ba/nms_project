@@ -1,0 +1,1 @@
+{"nodes":[{"name":"network","type":"container"},{"name":"node","type":"list"},{"name":"id","type":"leaf"},{"name":"type","type":"leaf"},{"name":"status","type":"leaf"}]}

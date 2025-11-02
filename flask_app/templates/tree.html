@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌳 YANG Node Hierarchy</title>
+
+<!-- JSONView Lite -->
+<script src="https://cdn.jsdelivr.net/npm/jsonview-lite@3.0.0/dist/jsonview-lite.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/jsonview-lite@3.0.0/dist/jsonview-lite.css" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #74ABE2, #5563DE);
+    color: #fff;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .container {
+    background: #fff;
+    color: #000;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    margin: 0 auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    color: #2C3E50;
+    margin-bottom: 20px;
+  }
+
+  /* JSON viewer box */
+  #json {
+    text-align: left;
+    font-size: 15px;
+    background: #f5f7fb;
+    color: #333;
+    border-radius: 10px;
+    padding: 20px;
+    overflow-x: auto;
+    border: 1px solid #ccc;
+    min-height: 150px;
+  }
+
+  /* Colored labels for nodes */
+  .type-container { color: #1565c0; font-weight: 600; }
+  .type-leaf { color: #2e7d32; font-weight: 600; }
+  .type-list { color: #ef6c00; font-weight: 600; }
+
+  .back {
+    display: inline-block;
+    margin-top: 20px;
+    background: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .back:hover { background: #3e9142; }
+
+  .legend {
+    margin-top: 20px;
+    text-align: left;
+    padding-left: 15%;
+  }
+  .legend span {
+    display: inline-block;
+    margin-right: 20px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌳 YANG Node Hierarchy</h1>
+    <div id="json">Loading...</div>
+    <div class="legend">
+      <span class="type-container">🟦 Container</span>
+      <span class="type-leaf">🟩 Leaf</span>
+      <span class="type-list">🟧 List</span>
+    </div>
+    <a href="/" class="back">⬅ Back to Upload</a>
+  </div>
+
+  <script>
+    const data = {{ json_data | tojson | safe }};
+
+    if (data && data.nodes && data.nodes.length > 0) {
+      // Create custom visual hierarchy list instead of pure JSON
+      const container = document.getElementById('json');
+      container.innerHTML = "";
+
+      data.nodes.forEach(node => {
+        const div = document.createElement("div");
+        div.style.marginLeft = "20px";
+        div.innerHTML = `<span class="type-${node.type}">• ${node.type.toUpperCase()}</span>: ${node.name}`;
+        container.appendChild(div);
+      });
+    } else {
+      document.getElementById('json').innerHTML =
+        "<b style='color:red;'>⚠️ No valid YANG nodes found. Please re-upload a correct .yang file.</b>";
+      console.error("No nodes found:", data);
+    }
+  </script>
+</body>
+</html>
+
+

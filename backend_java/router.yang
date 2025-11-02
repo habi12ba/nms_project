@@ -1,0 +1,25 @@
+module router-config {
+  namespace "http://example.com/ns/router-config";
+  prefix rtr;
+
+  container router {
+    leaf hostname {
+      type string;
+    }
+    leaf location {
+      type string;
+    }
+    list interface {
+      key "name";
+      leaf name {
+        type string;
+      }
+      leaf ip-address {
+        type string;
+      }
+      leaf subnet-mask {
+        type string;
+      }
+    }
+  }
+}

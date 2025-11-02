@@ -1,0 +1,23 @@
+module network-topology {
+  namespace "http://example.com/ns/network";
+  prefix net;
+
+  container network {
+    list node {
+      key "id";
+      leaf id {
+        type string;
+      }
+      leaf type {
+        type string;
+      }
+      leaf status {
+        type enumeration {
+          enum active;
+          enum inactive;
+          enum maintenance;
+        }
+      }
+    }
+  }
+}

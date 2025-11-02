@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YANG Model Validator</title>
+<style>
+    /* Background Gradient */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #74ABE2, #5563DE);
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #333;
+    }
+
+    /* Main Upload Card */
+    .upload-card {
+        background: #fff;
+        padding: 40px 50px;
+        border-radius: 20px;
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        width: 400px;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Title */
+    .upload-card h1 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        color: #2C3E50;
+    }
+
+    .upload-card p {
+        color: #555;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    /* File Input */
+    .file-input {
+        background-color: #f4f6fb;
+        border: 2px dashed #a0a0ff;
+        padding: 25px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .file-input:hover {
+        background-color: #eef0ff;
+        border-color: #6a5acd;
+    }
+
+    input[type="file"] {
+        display: none;
+    }
+
+    label {
+        font-size: 16px;
+        color: #4b4bfc;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    /* Submit Button */
+    .upload-btn {
+        margin-top: 25px;
+        background: linear-gradient(90deg, #4b6cb7, #182848);
+        border: none;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .upload-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(30px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    .footer {
+        margin-top: 20px;
+        font-size: 13px;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+    <div class="upload-card">
+        <h1>📂 YANG Model Validator</h1>
+        <p>Upload your <strong>.yang</strong> file to validate and convert to JSON</p>
+
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <div class="file-input">
+                <input type="file" id="file" name="file" accept=".yang" required>
+                <label for="file">Click to Select YANG File</label>
+            </div>
+            <button type="submit" class="upload-btn">🚀 Validate & Convert</button>
+        </form>
+
+        <div class="footer">Built with 💙 using Java & Flask</div>
+    </div>
+
+</body>
+</html>

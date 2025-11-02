@@ -1,0 +1,21 @@
+module device-management {
+  namespace "http://example.com/ns/device";
+  prefix dev;
+
+  container device {
+    leaf device-id {
+      type string;
+    }
+    leaf vendor {
+      type string;
+    }
+    container config {
+      leaf os-version {
+        type string;
+      }
+      leaf reboot-required {
+        type boolean;
+      }
+    }
+  }
+}
